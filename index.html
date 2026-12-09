@@ -116,6 +116,9 @@ dialog button{margin-top:14px;background:var(--ink);color:var(--bg);padding:8px 
 .sz small{display:block;font-size:.62rem;font-weight:600;line-height:1.2}.sz.so{opacity:.55}
 .shp{background:var(--surface);border:1px solid var(--or);border-radius:12px;padding:14px}
 .shp p{margin:6px 0;font-size:.92rem}.shp .amt{margin:6px 0}.shp .amt b{color:var(--or);font-size:1.25rem}.shp input[type=file]{width:100%;margin-top:4px;font-size:.9rem}
+.pol{font-size:.92rem;color:var(--mute);padding:0 2px 12px}.pol h4{color:var(--ink);margin:10px 0 4px;font-size:1rem}.pol ul,.pol ol{padding-inline-start:20px;margin:4px 0}.pol li{margin-bottom:4px}
+footer details{border-color:#333}footer summary{color:#fff}footer .pol{color:#ccc}footer .pol h4{color:#fff}
+dialog{max-height:85vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -148,7 +151,7 @@ dialog button{margin-top:14px;background:var(--ink);color:var(--bg);padding:8px 
     <div class="cols" id="cols"></div>
     <button class="buy" onclick="goForm()">اضغط هنا للشراء</button>
     <div class="act"><button id="share">مشاركة المنتج</button><button id="cmp">مقارنة</button></div>
-    <details><summary>Shipping</summary><p>دفع الشحن مقدما إجباري: الشرقية 65 جنيه، الغردقة وشرم الشيخ والوادي الجديد والساحل الشمالي ومرسي مطروح 140 جنيه، وباقي المحافظات 100 جنيه. التوصيل خلال 2 إلى 5 أيام عمل.</p></details>
+    <details><summary>Shipping</summary><div class="pol" id="pol1"></div></details>
     <details><summary>Return-Policy</summary><p>لو في أي مشكلة في المقاس أو الخامة بنبدلهولك على طول. كلمنا على الواتساب بعد الاستلام.</p></details>
     <details><summary>COD</summary><p>الدفع عند الاستلام هو وسيلة الدفع الوحيدة للمنتج: بتدفع تمن المنتج لما تستلم وتشوف حاجتك، والشحن بس بيتحول مقدما.</p></details>
   </div>
@@ -164,7 +167,7 @@ dialog button{margin-top:14px;background:var(--ink);color:var(--bg);padding:8px 
     <div class="full"><label for="nm">الاسم بالكامل</label><input type="text" id="nm" autocomplete="name"><div class="err" id="e-nm"></div></div>
     <div><label for="ph">رقم الهاتف</label><input type="tel" id="ph" inputmode="tel" autocomplete="tel"><div class="err" id="e-ph"></div></div>
     <div><label for="ph2">رقم هاتف بديل</label><input type="tel" id="ph2" inputmode="tel"></div>
-    <div class="full"><label for="gv">المحافظة</label><select id="gv"></select></div>
+    <div class="full"><label for="gv">المحافظة</label><select id="gv"></select><label id="outkw" style="display:none;margin-top:8px;font-weight:400"><input type="checkbox" id="outk" style="accent-color:var(--or)"> أنا في أطراف القاهرة / الجيزة</label></div>
     <div class="full"><label for="ad">العنوان بالتفصيل</label><textarea id="ad"></textarea><div class="err" id="e-ad"></div></div>
     <div class="full"><label for="nt">ملاحظات الطلب</label><textarea id="nt"></textarea></div>
     <div class="full pay"><label style="border:0;background:none;padding:0">وسيلة الدفع</label><div style="border:1px solid var(--line);background:var(--bg);padding:11px 12px;border-radius:10px;font-weight:600">الدفع عند الاستلام (Cash on Delivery)<small style="display:block;color:var(--mute);font-weight:400">بتدفع تمن المنتج لما تستلم وتشوف حاجتك</small></div></div>
@@ -172,8 +175,9 @@ dialog button{margin-top:14px;background:var(--ink);color:var(--bg);padding:8px 
       <div class="amt">مبلغ الشحن المطلوب: <b id="shamt">اختار المحافظة</b></div>
       <p>حول الشحن على فودافون كاش / انستا باي: <b dir="ltr">01094704438</b></p>
       <p>الشحن بس هو اللي بيدفع مقدم عشان نأكد جدية الطلب، وباقي فلوس المنتج بتدفعها عند الاستلام لما تشوف حاجتك.</p>
-      <label for="shot">ارفع سكرين شوت إيصال التحويل (اختياري)</label><input type="file" id="shot" accept="image/*"><div id="shotn" style="font-size:.85rem;color:var(--mute)"></div>
+      <label for="shot">ارفع سكرين شوت إيصال التحويل (اختياري)</label><input type="file" id="shot" accept="image/*,.heic,.heif"><div id="shotn" style="font-size:.9rem;color:var(--mute);margin-top:4px"></div><img id="shotp" alt="معاينة الصورة" style="display:none;max-width:170px;border-radius:10px;margin-top:6px">
     </div>
+    <details class="full"><summary>سياسة الشحن - Elsabhy Store</summary><div class="pol" id="pol2"></div></details>
     <div class="full sum">
       <div><span>إجمالي المنتجات</span><b id="s1"></b></div>
       <div><span>الشحن (مدفوع مقدما)</span><b id="s2"></b></div>
@@ -200,6 +204,7 @@ dialog button{margin-top:14px;background:var(--ink);color:var(--bg);padding:8px 
 </div></section>
 
 <footer><div class="wrap">
+  <details><summary>سياسة الشحن</summary><div class="pol" id="pol3"></div></details>
   <nav id="fl"></nav>
   <div class="soc" id="soc2"></div>
   <p>الهاتف: <b dir="ltr">01094704438</b></p>
@@ -248,35 +253,70 @@ $("nx").onclick=function(){step(1)};$("pv").onclick=function(){step(-1)};
 var tx=0;$("gal").addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
 $("gal").addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d>0?-1:1)});
 $("gv").innerHTML='<option value="">اختار المحافظة</option>'+GOV.map(function(g){return '<option>'+g+'</option>'}).join("");
-function ship(){var g=$("gv").value.replace(/\s*\(.*\)/,"");if(!g)return 0;if(g=="الشرقية")return 65;return ["البحر الأحمر","جنوب سيناء","الوادي الجديد","الساحل الشمالي","مطروح"].indexOf(g)>-1?140:100}
-function calc(){var a=P*sel.q,s=ship();$("q").textContent=sel.q;$("cc").textContent=sel.q;$("s1").textContent=a+" ج.م";$("s2").textContent=s?s+" ج.م":"اختار المحافظة";$("s3").textContent=a+" ج.م";$("shamt").textContent=s?s+" ج.م":"اختار المحافظة";var so=sel.s&&left(COLS[sel.c][0],sel.s)<sel.q;$("sbtn").textContent=so?"سجلني في قائمة الانتظار":"تأكيد الطلب"}
-var SHOT="";
-function shrink(f){return new Promise(function(res){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var r=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};im.onerror=function(){res("")};im.src=u})}
-$("shot").onchange=async function(){var f=this.files[0];SHOT="";$("shotn").textContent="";if(!f)return;SHOT=await shrink(f);$("shotn").textContent=SHOT?"تم اختيار الصورة ✓":"الصورة مش مقروءة، ممكن تبعتها على الواتساب بعد التأكيد"};
+function info(){var g=$("gv").value.replace(/\s*\(.*\)/,"");if(!g)return null;
+if(g=="الشرقية")return[65,"من 24 إلى 48 ساعة"];
+if(["البحر الأحمر","جنوب سيناء","الوادي الجديد","الساحل الشمالي","مطروح"].indexOf(g)>-1)return[140,"من 3 إلى 5 أيام عمل"];
+if((g=="القاهرة"||g=="الجيزة")&&$("outk").checked)return[100,"من 48 إلى 96 ساعة"];
+if(["المنيا","بني سويف","الفيوم","أسيوط","سوهاج","قنا","الأقصر","أسوان"].indexOf(g)>-1)return[100,"من 48 إلى 96 ساعة"];
+if(["القاهرة","الجيزة","الإسكندرية","السويس","بورسعيد","الإسماعيلية","دمياط","الدقهلية","كفر الشيخ","المنوفية","الغربية","القليوبية","البحيرة"].indexOf(g)>-1)return[100,"من 24 إلى 72 ساعة"];
+return[100,"من 3 إلى 5 أيام عمل"]}
+function ship(){var i=info();return i?i[0]:0}
+function calc(){var a=P*sel.q,i=info(),s=i?i[0]:0;$("q").textContent=sel.q;$("cc").textContent=sel.q;$("s1").textContent=a+" ج.م";$("s2").textContent=s?s+" ج.م":"اختار المحافظة";$("s3").textContent=a+" ج.م";$("shamt").textContent=i?i[0]+" جنيه - "+i[1]:"اختار المحافظة";var so=sel.s&&left(COLS[sel.c][0],sel.s)<sel.q;$("sbtn").textContent=so?"سجلني في قائمة الانتظار":"تأكيد الطلب"}
+var POLH='<h4>سياسة الشحن - Elsabhy Store</h4><ul><li>دفع الشحن مقدما إجباري لإتمام الطلب، على فودافون كاش / انستا باي: 01094704438</li><li>باقي سعر المنتج بتدفعه عند الاستلام، لما تشوف حاجتك.</li></ul><h4>أسعار الشحن ومواعيد التوصيل:</h4><ol><li><b>الشرقية:</b><br>سعر الشحن: 65 جنيه<br>التوصيل: من 24 إلى 48 ساعة</li><li><b>القاهرة، الجيزة، الاسكندرية، السويس، بورسعيد، الاسماعيلية، دمياط، الدقهلية، كفر الشيخ، المنوفية، الغربية، القليوبية:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 24 إلى 72 ساعة</li><li><b>أطراف القاهرة والجيزة:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>المنيا، بني سويف، الفيوم، اسيوط، سوهاج، قنا، الاقصر، اسوان:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>الغردقة، شرم الشيخ، الوادي الجديد، الساحل الشمالي، مرسي مطروح:</b><br>سعر الشحن: 140 جنيه<br>التوصيل: من 3 إلى 5 أيام عمل</li></ol><h4>ملاحظات:</h4><ul><li>لو مبعتش سكرين شوت التحويل، الطلب هيوصلي برضه وهنكلمك على الواتساب عشان تأكد دفع الشحن قبل الشحن.</li><li>لو حابب تلغي الطلب قبل الشحن، فلوس الشحن هترجعلك.</li></ul>';
+$("pol1").innerHTML=POLH;$("pol2").innerHTML=POLH;$("pol3").innerHTML=POLH;
+var SHOT_URL="",UP=false;
+async function post(o,ms){var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},ms||30000);try{var res=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),signal:ac.signal});return JSON.parse(await res.text())}finally{clearTimeout(tm)}}
+function loadImg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res({im:im,u:u})};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
+function enc(im,mx,q){var r=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)}
+function kb(d){return d.length*.75}
+function loadHeic(){return new Promise(function(res,rej){if(window.heic2any)return res();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function prep(f){
+  var src=f,L;
+  try{L=await loadImg(src)}catch(x){await loadHeic();var b=await heic2any({blob:f,toType:"image/jpeg",quality:.8});src=Array.isArray(b)?b[0]:b;L=await loadImg(src)}
+  var m=1600,q=.7,d=enc(L.im,m,q);
+  while(kb(d)>1000000&&m>600){m=Math.round(m*.8);q=Math.max(.5,q-.05);d=enc(L.im,m,q)}
+  URL.revokeObjectURL(L.u);return d}
+function raw(f){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result)};fr.onerror=function(){r("")};fr.readAsDataURL(f)})}
+$("shot").onchange=async function(){
+  var f=this.files[0],n=$("shotn"),b=$("sbtn"),pv=$("shotp");SHOT_URL="";pv.style.display="none";if(!f){n.textContent="";return}
+  UP=true;b.disabled=true;n.style.color="var(--mute)";n.textContent="جاري تجهيز الصورة... ثانية واحدة";
+  var d="";try{d=await prep(f)}catch(x){d=await raw(f)}
+  try{
+    if(!d)throw 0;
+    n.textContent="جاري رفع الصورة... استنى ثواني";
+    var r=await post({action:"upload",shot:d,phone:$("ph").value},90000);
+    if(r.status!="OK"||!r.url)throw 0;
+    SHOT_URL=r.url;pv.src=d;pv.style.display="block";n.style.color="#1a7f37";n.textContent="تم رفع الصورة بنجاح ✓";
+  }catch(x){n.style.color="var(--red)";n.textContent="حصلت مشكلة في رفع الصورة. جرب تاني، أو كمّل الطلب وابعت الصورة على الواتساب."}
+  UP=false;b.disabled=false;calc();
+};
+function dq(id){try{var q=JSON.parse(localStorage.getItem("elq")||"[]").filter(function(x){return x.oid!=id});localStorage.setItem("elq",JSON.stringify(q))}catch(x){}}
+function queue(o){try{var q=JSON.parse(localStorage.getItem("elq")||"[]");q.push(o);localStorage.setItem("elq",JSON.stringify(q))}catch(x){}
+  var ok=false;[10000,30000].forEach(function(ms){setTimeout(async function(){if(ok)return;try{var r=await post(o,30000);if(r.status=="OK"||r.status=="WAITLIST"){ok=true;dq(o.oid)}}catch(x){}},ms)})}
+try{JSON.parse(localStorage.getItem("elq")||"[]").forEach(function(o){post(o,30000).then(function(r){if(r.status=="OK"||r.status=="WAITLIST")dq(o.oid)}).catch(function(){})})}catch(x){}
 $("plus").onclick=function(){if(sel.q>=20)return;sel.q++;calc()};
-$("minus").onclick=function(){sel.q=Math.max(1,sel.q-1);calc()};$("gv").onchange=calc;
+$("minus").onclick=function(){sel.q=Math.max(1,sel.q-1);calc()};$("gv").onchange=function(){var g=this.value.replace(/\s*\(.*\)/,"");$("outkw").style.display=(g=="القاهرة"||g=="الجيزة")?"block":"none";if(g!="القاهرة"&&g!="الجيزة")$("outk").checked=false;calc()};$("outk").onchange=calc;
 function goForm(){$("order").scrollIntoView()}
 $("f").onsubmit=async function(e){
-  e.preventDefault();var ok=true;
+  e.preventDefault();if(UP)return;var ok=true;
   function chk(id,bad,msg){$("e-"+id).textContent=bad?msg:"";if(bad)ok=false}
   chk("nm",$("nm").value.trim().length<3,"اكتب الاسم بالكامل");
   chk("ph",!/^01[0-9]{9}$/.test($("ph").value.replace(/\s/g,"")),"اكتب رقم موبايل صحيح من 11 رقم");
   chk("ad",$("ad").value.trim().length<8,"اكتب العنوان بالتفصيل");
   var g=!$("gv").value?"اختار المحافظة":!sel.s?"اختار المقاس من فوق":"";$("e-g").textContent=g;if(g)ok=false;
   if(!ok)return;
-  var sh=ship(),a=P*sel.q,c=COLS[sel.c][0];
-  var o={name:$("nm").value.trim(),phone:$("ph").value.trim(),phone2:$("ph2").value.trim(),gov:$("gv").value,addr:$("ad").value.trim(),notes:$("nt").value.trim(),size:sel.s,color:c,qty:sel.q,shot:SHOT};
+  var gb=$("gv").value.replace(/\s*\(.*\)/,""),out=(gb=="القاهرة"||gb=="الجيزة")&&$("outk").checked,sh=ship(),a=P*sel.q,c=COLS[sel.c][0];
+  var o={action:"order",oid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$("nm").value.trim(),phone:$("ph").value.trim(),phone2:$("ph2").value.trim(),gov:$("gv").value,outskirts:out,addr:$("ad").value.trim(),notes:$("nt").value.trim(),size:sel.s,color:c,qty:sel.q,shotUrl:SHOT_URL};
   var btn=$("sbtn"),d=$("done");btn.disabled=true;btn.textContent="جاري إرسال الطلب...";d.style.display="none";$("e-g").textContent="";
   var r={status:""};
-  try{if(SHEET_URL.indexOf("PUT_")==0)throw 0;var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},40000);var res=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),signal:ac.signal});clearTimeout(tm);r=JSON.parse(await res.text())}catch(x){r={status:""}}
+  try{r=await post(o,25000)}catch(x){r={status:""}}
   btn.disabled=false;calc();
   if(r.status=="WAITLIST"){loadStock();d.textContent="للأسف المنتج ده خلص دلوقتي، بس سجلناك في قايمة الانتظار، وأول ما يتوفر هنكلمك على طول";d.style.display="block";return}
-  var saved=r.status=="OK";if(saved)loadStock();
-  var m=["*طلب جديد - Elsabhy Store - السبحي ستور*","","الاسم: "+o.name,"رقم التليفون: "+o.phone,"رقم بديل: "+(o.phone2||"-"),"المحافظة: "+o.gov,"العنوان: "+o.addr,"","المنتجات: هودي السبحي - نص سوستة - "+c+" - "+o.size+" - "+o.qty+" قطعة","إجمالي سعر المنتجات: "+a+" ج.م (عند الاستلام)","سعر الشحن المطلوب: "+sh+" ج.م (مقدما)","ملاحظات: "+(o.notes||"-"),"","هل بعت سكرين: "+(SHOT?"نعم":"لا")];
-  if(r.shot)m.push("لينك صورة السكرين: "+r.shot);else if(SHOT)m.push("(هبعت السكرين هنا في المحادثة)");
-  if(!saved)m.push("","تنبيه: الطلب ده لم يتسجل في الشيت، سجله يدويا");
+  if(r.status=="OK")loadStock();else queue(o);
+  var m=["*طلب جديد - Elsabhy Store - السبحي ستور*","","الاسم: "+o.name,"رقم التليفون: "+o.phone,"المحافظة: "+o.gov+(out?" (أطراف)":""),"العنوان: "+o.addr,"","المنتج: هودي السبحي - نص سوستة","المقاس: "+o.size,"اللون: "+c,"عدد القطع: "+o.qty,"","سعر المنتج: "+a+" ج.م (عند الاستلام)","سعر الشحن: "+sh+" ج.م (مدفوع مقدما)"];
+  if(SHOT_URL)m.push("","لينك صورة السكرين: "+SHOT_URL);
   var u="https://wa.me/"+WA+"?text="+encodeURIComponent(m.join("\n"));
-  d.innerHTML=(saved?"تم استلام طلبك بنجاح، هنكلمك للتأكيد":"طلبك اتبعت على الواتساب، هنكلمك للتأكيد")+"<br>لإتمام الطلب حوّل الشحن ("+sh+" ج.م) على فودافون كاش / انستا باي 01094704438"+(SHOT&&!r.shot?"<br>وابعت سكرين التحويل في المحادثة":"")+'<br><a href="'+u+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800">لو الواتساب ماتفتحش اضغط هنا</a>';d.style.display="block";
+  d.innerHTML="تم استلام طلبك بنجاح، هنكلمك للتأكيد<br>لإتمام الطلب حوّل الشحن ("+sh+" ج.م) على فودافون كاش / انستا باي 01094704438"+'<br><a href="'+u+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800">لو الواتساب ماتفتحش اضغط هنا</a>';d.style.display="block";
   window.open(u,"_blank");
 };
 $("share").onclick=function(){var d={title:"هودي السبحي - نص سوستة",text:"هودي السبحي نص سوستة بـ 400 ج.م",url:location.href};
@@ -289,9 +329,9 @@ $("sq").oninput=function(){var v=this.value.trim();document.querySelectorAll(".c
 var PRODUCTS=[{id:"hoodie-halfzip",name:"هودي السبحي - نص سوستة",price:400,old:0,img:IMG[0],url:"#"}];
 var CUR="hoodie-halfzip",others=PRODUCTS.filter(function(p){return p.id!=CUR});
 if(others.length){$("similar").style.display="";$("sim").innerHTML=others.map(function(p){return '<a class="card" href="'+p.url+'" style="text-decoration:none;color:inherit;display:block">'+(p.old?'<span class="sale">تخفيضات</span>':'')+'<div class="im"><img src="'+p.img+'" alt="'+p.name+'" style="width:100%;height:100%;object-fit:cover"></div><div class="bd"><h3>'+p.name+'</h3><span class="p">'+p.price+' ج.م</span>'+(p.old?'<del>'+p.old+' ج.م</del>':'')+'</div></a>'}).join("")}
-var POL={"سياسات الخصوصية":"بنحافظ على بياناتك (الاسم والرقم والعنوان) وبنستخدمها بس لتنفيذ طلبك والتواصل معاك، ومش بنشاركها مع أي طرف تاني.","سياسة الشحن":"دفع الشحن مقدما إجباري: الشرقية 65 جنيه، الغردقة وشرم الشيخ والوادي الجديد والساحل الشمالي ومرسي مطروح 140 جنيه، وباقي المحافظات 100 جنيه. وباقي تمن المنتج عند الاستلام. التوصيل من 2 إلى 5 أيام عمل.","شروط الاستخدام":"باستخدامك الموقع وتقديم طلب، أنت بتوافق على بيانات المنتج وأسعاره وقت الطلب. الأسعار والعروض ممكن تتغير من غير إشعار.","سياسة الاستبدال والاسترجاع":"لو في مشكلة في المقاس أو الخامة، كلمنا على الواتساب 01094704438 بعد الاستلام وهنبدل لك المنتج على طول."};
+var POL={"سياسات الخصوصية":"بنحافظ على بياناتك (الاسم والرقم والعنوان) وبنستخدمها بس لتنفيذ طلبك والتواصل معاك، ومش بنشاركها مع أي طرف تاني.","سياسة الشحن":"","شروط الاستخدام":"باستخدامك الموقع وتقديم طلب، أنت بتوافق على بيانات المنتج وأسعاره وقت الطلب. الأسعار والعروض ممكن تتغير من غير إشعار.","سياسة الاستبدال والاسترجاع":"لو في مشكلة في المقاس أو الخامة، كلمنا على الواتساب 01094704438 بعد الاستلام وهنبدل لك المنتج على طول."};
 $("fl").innerHTML=Object.keys(POL).map(function(k){return '<button type="button">'+k+'</button>'}).join("");
-$("fl").onclick=function(e){if(e.target.tagName!="BUTTON")return;var k=e.target.textContent;$("dt").textContent=k;$("db").textContent=POL[k];$("dl").showModal()};
+$("fl").onclick=function(e){if(e.target.tagName!="BUTTON")return;var k=e.target.textContent;$("dt").textContent=k;$("db").innerHTML=(k=="سياسة الشحن")?POLH:POL[k];$("dl").showModal()};
 render();
 
 loadStock();
