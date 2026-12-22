@@ -133,7 +133,21 @@ a.card{display:block;text-decoration:none;color:inherit}
 body{overflow-x:hidden}
 .arr{direction:ltr}
 @media(max-width:480px){header .wrap{gap:6px;padding:0 10px}.brand{font-size:1rem}.brand small{font-size:.62rem}.ic{width:30px;height:30px}.ic svg{width:17px;height:17px}.tools,.soc{gap:0}}
+.cp{background:var(--ink);color:var(--bg);border-radius:8px;padding:1px 12px;font-size:.8rem;font-weight:700;margin-inline-start:6px;cursor:pointer}
 </style>
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load('DCK3RHJC77UBK8NV861G');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+<!-- ملاحظة: الـ Events API Access Token بتاع TikTok ده للسيرفر بس (Apps Script)، مش بيتحط في الصفحة. موجود كتعليق مرجعي في Code.gs -->
 </head>
 <body>
 <header><div class="wrap">
@@ -190,7 +204,7 @@ body{overflow-x:hidden}
     <div class="full pay"><label style="border:0;background:none;padding:0">وسيلة الدفع</label><div style="border:1px solid var(--line);background:var(--bg);padding:11px 12px;border-radius:10px;font-weight:600">الدفع عند الاستلام (Cash on Delivery)<small style="display:block;color:var(--mute);font-weight:400">بتدفع تمن المنتج لما تستلم وتشوف حاجتك</small></div></div>
     <div class="full shp"><b>دفع الشحن مقدما لإتمام الطلب</b>
       <div class="amt">مبلغ الشحن المطلوب: <b id="shamt">اختار المحافظة</b></div>
-      <p>حول الشحن على فودافون كاش / انستا باي: <b dir="ltr">01094704438</b></p>
+      <p>حوّل الشحن على فودافون كاش / انستا باي: <b dir="ltr">01094704438</b> <button type="button" class="cp" data-n="01094704438">نسخ</button></p>
       <p>الشحن بس هو اللي بيدفع مقدم عشان نأكد جدية الطلب، وباقي فلوس المنتج بتدفعها عند الاستلام لما تشوف حاجتك.</p>
       <p>بعد ما تضغط تأكيد الطلب هنحولك على الواتساب برسالة جاهزة بتفاصيل طلبك.</p>
     </div>
@@ -225,7 +239,7 @@ body{overflow-x:hidden}
   <details><summary>سياسة الاستبدال والاسترجاع</summary><div class="pol" id="pol4"></div></details>
   <nav id="fl"></nav>
   <div class="soc" id="soc2"></div>
-  <p>الهاتف: <b dir="ltr">01094704438</b></p>
+  <p>الهاتف: <b dir="ltr">01055823845 - 01094704438</b></p>
   <p>© 2026 Elsabhy Store - السبحي ستور. جميع الحقوق محفوظة.</p>
 </div></footer>
 
@@ -251,7 +265,7 @@ var IMG={
 };
 </script>
 <script>
-var WA="201094704438",$=function(i){return document.getElementById(i)},SHEET_URL="https://script.google.com/macros/s/AKfycbxgHWp6TqKp-ZzCr-WQmIUx9OaUnvz5b26CYkApzcdunVTaqb2rdGzAjlY2D91soD3s/exec";
+var WA="201055823845",$=function(i){return document.getElementById(i)},SHEET_URL="https://script.google.com/macros/s/AKfycbxgHWp6TqKp-ZzCr-WQmIUx9OaUnvz5b26CYkApzcdunVTaqb2rdGzAjlY2D91soD3s/exec";
 /* ===== المنتجات: كل لون له صورة (IMG[...]) ووصف. الأسعار هنا للعرض، والسيرفر بيحسبها من الكود بتاعه ===== */
 var C={"أسود":"#1a1a1a","بيج":"#d8c3a5","حديدي":"#4a4d52","بني":"#4b2e1f","برجاندي":"#6b1a2a","أبيض":"#f1eee8","شانيه":"#b5b8bd"};
 var PRODUCTS=[
@@ -275,7 +289,7 @@ var PRODUCTS=[
 {id:"zip",name:"هودي أوفر سايز دبل سوستة",price:550,fit:"أوفر سايز - تلبيس واسع وحلو",
  sizes:[["L",60,75],["XL",76,90],["XXL",91,105],["XXXL",106,120]],
  colors:[["شانيه","zip-chanel","تصميم أوفر سايز جريء بسوستة مزدوجة، كابيشو ببطانة عنابي وتطريز بارز يجمع بين الشياكة والدفء."],
-  ["أسود","zip-black","قطعة أساسية فخمة بسوستة مزدوجة وتفاصيل مطرزة باللون البرجاندي، مثالية للتنسيق فوق تيشيرت أبيض."]]}
+  ["أسود","zip-black","قطعة أساسية بسوستة مزدوجة وتفاصيل مطرزة باللون البرجاندي، مثالية للتنسيق فوق تيشيرت أبيض."]]}
 ];
 PRODUCTS.forEach(function(p){p.colors=p.colors.map(function(c){return{n:c[0],hex:C[c[0]],img:IMG[c[1]],d:c[2]}})});
 var LINKS=[["تيك توك","https://www.tiktok.com/@elsabahy44?_r=1&_t=ZS-9BZ9iAobhkD",'<svg class="f" viewBox="0 0 24 24"><path d="M16.600 3a5 5 0 0 0 4 4.300v3a8 8 0 0 1-4-1.200v6.100a6 6 0 1 1-6-6v3.100a3 3 0 1 0 3 2.900V3z"/></svg>'],
@@ -284,10 +298,15 @@ var LINKS=[["تيك توك","https://www.tiktok.com/@elsabahy44?_r=1&_t=ZS-9BZ9i
 ["تليجرام","https://t.me/+201094704438",'<svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 4zM8 13l9-6"/></svg>']];
 var GOV=["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء (شرم الشيخ)","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر (الغردقة)","الوادي الجديد","مطروح (مرسي مطروح)","الساحل الشمالي"];
 var POL={"سياسات الخصوصية":"بنحافظ على بياناتك (الاسم والرقم والعنوان) وبنستخدمها بس لتنفيذ طلبك والتواصل معاك، ومش بنشاركها مع أي طرف تاني.","سياسة الشحن":"","شروط الاستخدام":"باستخدامك الموقع وتقديم طلب، أنت بتوافق على بيانات المنتج وأسعاره وقت الطلب. الأسعار والعروض ممكن تتغير من غير إشعار.","سياسة الاستبدال والاسترجاع":"لو في مشكلة في المقاس أو الخامة، كلمنا على الواتساب 01094704438 بعد الاستلام وهنبدل لك المنتج على طول."};
-var POLH='<h4>سياسة الشحن - Elsabhy Store</h4><ul><li>دفع الشحن مقدما إجباري لإتمام الطلب، على فودافون كاش / انستا باي: 01094704438</li><li>باقي سعر المنتج بتدفعه عند الاستلام، لما تشوف حاجتك.</li></ul><h4>أسعار الشحن ومواعيد التوصيل:</h4><ol><li><b>الشرقية:</b><br>سعر الشحن: 65 جنيه<br>التوصيل: من 24 إلى 48 ساعة</li><li><b>القاهرة، الجيزة، الاسكندرية، السويس، بورسعيد، الاسماعيلية، دمياط، الدقهلية، كفر الشيخ، المنوفية، الغربية، القليوبية:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 24 إلى 72 ساعة</li><li><b>أطراف القاهرة والجيزة:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>المنيا، بني سويف، الفيوم، اسيوط، سوهاج، قنا، الاقصر، اسوان:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>الغردقة، شرم الشيخ، الوادي الجديد، الساحل الشمالي، مرسي مطروح:</b><br>سعر الشحن: 140 جنيه<br>التوصيل: من 3 إلى 5 أيام عمل</li></ol><h4>ملاحظات:</h4><ul><li>لو حابب تلغي الطلب قبل الشحن، فلوس الشحن هترجعلك.</li></ul>';
+var POLH='<h4>سياسة الشحن - Elsabhy Store</h4><ul><li>دفع الشحن مقدماً لإتمام الطلب، على فودافون كاش / انستا باي: 01094704438</li><li>باقي سعر المنتج بتدفعه عند الاستلام، لما تشوف حاجتك.</li></ul><h4>أسعار الشحن ومواعيد التوصيل:</h4><ol><li><b>الشرقية:</b><br>سعر الشحن: 65 جنيه<br>التوصيل: من 24 إلى 48 ساعة</li><li><b>القاهرة، الجيزة، الاسكندرية، السويس، بورسعيد، الاسماعيلية، دمياط، الدقهلية، كفر الشيخ، المنوفية، الغربية، القليوبية:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 24 إلى 72 ساعة</li><li><b>أطراف القاهرة والجيزة:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>المنيا، بني سويف، الفيوم، اسيوط، سوهاج، قنا، الاقصر، اسوان:</b><br>سعر الشحن: 100 جنيه<br>التوصيل: من 48 إلى 96 ساعة</li><li><b>الغردقة، شرم الشيخ، الوادي الجديد، الساحل الشمالي، مرسي مطروح:</b><br>سعر الشحن: 140 جنيه<br>التوصيل: من 3 إلى 5 أيام عمل</li></ol><h4>ملاحظات:</h4><ul><li>لو حابب تلغي الطلب قبل الشحن، فلوس الشحن هترجعلك.</li></ul>';
 var RETH='<h4>سياسة الاستبدال والاسترجاع — السبحي ستور</h4><p>في السبحي ستور نهتم براحتك وثقتك في كل قطعة تصل إليك، ونسعى لتجربة شراء واضحة وسلسة من أول طلب وحتى الاستلام:</p><ul><li><b>مدة الاستبدال والاسترجاع:</b> يحق لك طلب الاستبدال أو الاسترجاع خلال 14 يوماً من تاريخ استلام الطلب، بشرط أن تكون القطعة بحالتها الأصلية، غير مستخدمة، وغير مغسولة، وبكامل ملحقاتها وتغليفها الأصلي (التيكت / الكيس).</li><li><b>حالات الاستبدال المجاني (بلا تكلفة إضافية على العميل):</b> إذا وصلتك قطعة بمقاس مختلف عن المطلوب أو لون غير المطلوب، أو ظهر عيب تصنيع أو خياطة واضح عند الاستلام؛ يتكفل السبحي ستور بمصاريف الشحن والاستبدال كاملة.</li><li><b>الاستبدال بسبب اختيار المقاس أو الذوق الشخصي:</b> يمكنك استبدال القطعة بمقاس آخر متاح أو بقطعة أخرى بنفس القيمة أو أعلى (مع دفع فرق السعر إن وُجد)، ويكون على العميل تكلفة شحن الاستبدال وفقاً لمنطقته.</li><li><b>الاسترجاع النقدي:</b> يتم استرداد قيمة القطعة بعد فحصها والتأكد من سلامتها وحالتها الأصلية خلال 3 إلى 5 أيام عمل من استلامها، مع خصم مصاريف الشحن الفعلية إذا لم يكن هناك خطأ من جانب المتجر.</li><li><b>القطع غير القابلة للاسترجاع:</b> لا يُقبل الاسترجاع أو الاستبدال للقطع المتضررة نتيجة سوء الاستخدام، أو الغسيل الخاطئ، أو إزالة بطاقة المقاس/التيكت.</li></ul>';
 POL["سياسة الاستبدال والاسترجاع"]="";
-var cur=null,sel={c:0,s:"",q:1},ST=null;
+var cur=null,sel={c:0,s:"",q:1},ST=null,ic=false,atc=false;
+/* ===== أحداث TikTok Pixel ===== */
+function tt(ev,data){try{if(window.ttq)ttq.track(ev,data||{})}catch(x){}}
+function ttd(){return{content_type:"product",content_id:cur.id,content_name:cur.name,quantity:sel.q,value:cur.price*sel.q,currency:"EGP"}}
+function CPB(n){return '<button type="button" class="cp" data-n="'+n+'">نسخ</button>'}
+document.addEventListener("click",function(e){var b=e.target.closest(".cp");if(!b)return;var n=b.dataset.n;function ok(){toast("تم النسخ")}function fb(){var x=document.createElement("textarea");x.value=n;document.body.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(z){toast("انسخ الرقم يدويا")}x.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(n).then(ok,fb);else fb()});
 function prod(id){return PRODUCTS.filter(function(p){return p.id==id})[0]}
 function toast(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},2400)}
 var socH=LINKS.map(function(l){return '<a class="ic" target="_blank" rel="noopener" href="'+l[1]+'" aria-label="'+l[0]+'">'+l[2]+'</a>'}).join("");
@@ -295,14 +314,14 @@ $("soc1").innerHTML=socH;$("soc2").innerHTML=socH;
 ["pol1","pol2","pol3"].forEach(function(i){$(i).innerHTML=POLH});["pol4","pol5"].forEach(function(i){$(i).innerHTML=RETH});
 function left(c,s){return ST?(ST[cur.id+"|"+c+"|"+s]||0):99}
 function goHome(){location.hash="";window.scrollTo({top:0})}
-function goForm(){if(cur)$("order").scrollIntoView();else $("hg").scrollIntoView()}
+function goForm(){if(cur){if(!atc){atc=true;tt("AddToCart",ttd())}$("order").scrollIntoView()}else $("hg").scrollIntoView()}
 function card(p){return '<a class="card" href="#p='+p.id+'"><div class="im"><img loading="lazy" src="'+p.colors[0].img+'" alt="'+p.name+'"></div><div class="bd"><h3>'+p.name+'</h3><span class="p">'+p.price+' ج.م</span><div class="cdots">'+p.colors.map(function(c){return '<i style="background:'+c.hex+'" title="'+c.n+'"></i>'}).join("")+'</div></div></a>'}
 $("hg").innerHTML=PRODUCTS.map(card).join("");
 /* ===== التنقل بين الرئيسية وصفحة المنتج ===== */
 function route(){
   var m=/^#p=([\w-]+)/.exec(location.hash),p=m&&prod(m[1]);
   if(!p){cur=null;$("home").style.display="";$("pv").style.display="none";document.title="السبحي ستور | Elsabhy Store";window.scrollTo(0,0);return}
-  cur=p;sel={c:0,s:"",q:1};$("home").style.display="none";$("pv").style.display="";
+  cur=p;sel={c:0,s:"",q:1};ic=false;atc=false;$("home").style.display="none";$("pv").style.display="";tt("ViewContent",{content_type:"product",content_id:p.id,content_name:p.name,value:p.price,currency:"EGP"});
   document.title=p.name+" | السبحي ستور | Elsabhy Store";
   $("bc").textContent=p.name;$("ttl").textContent=p.name;$("prc").textContent=p.price+" ج.م";
   $("sim").innerHTML=PRODUCTS.filter(function(x){return x.id!=p.id}).map(card).join("");
@@ -359,11 +378,12 @@ $("f").onsubmit=async function(e){
   var r={status:""};
   try{if(SHEET_URL.indexOf("PUT_")==0)throw 0;r=await post(o,25000)}catch(x){r={status:""}}
   btn.disabled=false;calc();
-  if(r.status=="WAITLIST"){loadStock();d.textContent="للأسف المنتج ده خلص دلوقتي، بس سجلناك في قايمة الانتظار، وأول ما يتوفر هنكلمك على طول";d.style.display="block";return}
+  if(r.status=="WAITLIST"){tt("SubmitForm",ttd());loadStock();d.textContent="للأسف المنتج ده خلص دلوقتي، بس سجلناك في قايمة الانتظار، وأول ما يتوفر هنكلمك على طول";d.style.display="block";return}
   if(r.status=="OK")loadStock();else queue(o);
+  tt("CompletePayment",{content_type:"product",content_id:cur.id,content_name:cur.name,quantity:o.qty,value:a+sh,currency:"EGP"});
   var m=["*طلب جديد - Elsabhy Store - السبحي ستور*","","الاسم: "+o.name,"رقم التليفون: "+o.phone,"المحافظة: "+o.gov+(out?" (أطراف)":""),"العنوان: "+o.addr,"","المنتج: "+cur.name,"المقاس: "+o.size,"اللون: "+c,"عدد القطع: "+o.qty,"","سعر المنتج: "+a+" ج.م (عند الاستلام)","سعر الشحن: "+sh+" ج.م (مدفوع مقدما)"];
   var u="https://wa.me/"+WA+"?text="+encodeURIComponent(m.join("\n"));
-  d.innerHTML="تم استلام طلبك بنجاح، هنحولك دلوقتي على الواتساب لإرسال تفاصيل طلبك<br>لإتمام الطلب حوّل الشحن ("+sh+" ج.م) على فودافون كاش / انستا باي 01094704438"+'<br><a href="'+u+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800">لو الواتساب ماتفتحش اضغط هنا</a>';d.style.display="block";
+  d.innerHTML="تم استلام طلبك بنجاح، هنحولك دلوقتي على الواتساب لإرسال تفاصيل طلبك<br>لإتمام الطلب حوّل الشحن ("+sh+" ج.م) على فودافون كاش / انستا باي <b dir='ltr'>01094704438</b> "+CPB("01094704438")+'<br><a href="'+u+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800">لو الواتساب ماتفتحش اضغط هنا</a>';d.style.display="block";
   if(!window.open(u,"_blank"))location.href=u;
 };
 $("share").onclick=function(){var d={title:cur.name,text:cur.name+" بـ "+cur.price+" ج.م",url:location.href};
@@ -374,6 +394,7 @@ $("sbt").onclick=function(){var s=$("sb");s.style.display=s.style.display=="bloc
 $("sq").oninput=function(){var v=this.value.trim();if(v&&cur)location.hash="";document.querySelectorAll(".card").forEach(function(c){c.style.display=!v||c.textContent.indexOf(v)>-1?"":"none"})};
 $("fl").innerHTML=Object.keys(POL).map(function(k){return '<button type="button">'+k+'</button>'}).join("");
 $("fl").onclick=function(e){if(e.target.tagName!="BUTTON")return;var k=e.target.textContent;$("dt").textContent=k;$("db").innerHTML=(k=="سياسة الشحن")?POLH:(k=="سياسة الاستبدال والاسترجاع")?RETH:POL[k];$("dl").showModal()};
+$("f").addEventListener("focusin",function(){if(!ic&&cur){ic=true;tt("InitiateCheckout",ttd())}});
 window.addEventListener("hashchange",route);
 route();loadStock();
 try{JSON.parse(localStorage.getItem("elq")||"[]").forEach(function(o){post(o,30000).then(function(r){if(r.status=="OK"||r.status=="WAITLIST")dq(o.oid)}).catch(function(){})})}catch(x){}
